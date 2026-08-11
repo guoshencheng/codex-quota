@@ -1,0 +1,64 @@
+name: CodexQuota
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    macOS: "15.0"
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_STYLE: Automatic
+schemes:
+  CodexQuota:
+    build:
+      targets:
+        CodexQuota: all
+    test:
+      targets:
+        - CodexQuotaTests
+targets:
+  CodexQuota:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/CodexQuota
+      - path: Sources/QuotaShared
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: SupportingFiles/CodexQuota.entitlements
+        INFOPLIST_FILE: SupportingFiles/CodexQuota-Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.CodexQuota
+        PRODUCT_NAME: CodexQuota
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: CodexQuotaWidgetExtension
+        embed: true
+
+  CodexQuotaWidgetExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources/CodexQuotaWidget
+      - path: Sources/QuotaShared
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: SupportingFiles/CodexQuotaWidget.entitlements
+        INFOPLIST_FILE: SupportingFiles/CodexQuotaWidget-Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.CodexQuota.Widget
+        PRODUCT_NAME: CodexQuotaWidget
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+
+  CodexQuotaTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/CodexQuotaTests
+    resources:
+      - path: Tests/CodexQuotaTests/Fixtures
+    dependencies:
+      - target: CodexQuota
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES

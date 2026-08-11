@@ -1,0 +1,664 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		041AAC7DB4CEF82A2F4304CA /* QuotaWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D697C2D70B91C8D92AC9C0B7 /* QuotaWidgetView.swift */; };
+		045F5E2A19279B18B7ADD728 /* QuotaAppLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CB5A1112549B132E98FFA0 /* QuotaAppLifecycleTests.swift */; };
+		0BB0E6F76431F723577A19F3 /* QuotaWidgetTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEC5DBED90D5954F7E2F465 /* QuotaWidgetTimelineProvider.swift */; };
+		0D3271E68CDF293A44A091B2 /* QuotaRefreshCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 448B82139E4A8EC5CDF79AA9 /* QuotaRefreshCoordinator.swift */; };
+		1046A93E5E429BEBCFD89B16 /* usage-valid.json in Resources */ = {isa = PBXBuildFile; fileRef = 5A63FB6027204E4A3E1E2C12 /* usage-valid.json */; };
+		1B538C5C7886491E9A3A5643 /* QuotaSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB90CA80260B984000182CE /* QuotaSnapshotStore.swift */; };
+		23351538C1C1BD32CB1FA165 /* CodexAuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC197C0886D30098594732D /* CodexAuthStore.swift */; };
+		33284034FF1E8F52C25F81A2 /* QuotaMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53A32C0E34DBD58924B07E58 /* QuotaMenuView.swift */; };
+		374854EAAB7B57ABC5CFEC68 /* QuotaSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE756DF8E15C914219E19A03 /* QuotaSnapshot.swift */; };
+		3B6FCCA57A9F6C146CF5476B /* RefreshStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9F29C5B3BFBE325E230A30 /* RefreshStatus.swift */; };
+		3EA77762AB4AF3C478AF33AF /* QuotaSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB90CA80260B984000182CE /* QuotaSnapshotStore.swift */; };
+		41881ED63B526304D1D03F15 /* CodexQuotaWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 08589206D21AFDB93DD4B08F /* CodexQuotaWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		60FAA96F0AC03229CA203090 /* QuotaSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE756DF8E15C914219E19A03 /* QuotaSnapshot.swift */; };
+		68BE9A20D68F6B14A177CA6F /* WidgetTimelineReloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EF4C574909B7DA20D1548FC /* WidgetTimelineReloader.swift */; };
+		6C14A1718504760D76C60DCA /* usage-invalid-values.json in Resources */ = {isa = PBXBuildFile; fileRef = DFF92763C202A84D88011196 /* usage-invalid-values.json */; };
+		79CB695D24DFB6F847478326 /* usage-missing-window.json in Resources */ = {isa = PBXBuildFile; fileRef = B6330A15DEC99BA1C2B0ED66 /* usage-missing-window.json */; };
+		7D052973B40954983100675B /* QuotaAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4511DB781926711C7D27D9FB /* QuotaAPIClientTests.swift */; };
+		8095438A8C5551DF82E0ED92 /* CodexQuotaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACDD4CE6461FB5D5E44CCCB /* CodexQuotaWidget.swift */; };
+		83B8809A36FEAFF1F59F3A0E /* auth-valid.json in Resources */ = {isa = PBXBuildFile; fileRef = 3045DA9F9E80AECE93163013 /* auth-valid.json */; };
+		8F7E6C3471D9F08FD4B95788 /* auth-missing-account.json in Resources */ = {isa = PBXBuildFile; fileRef = BF21459D5D75ABAB5F3A3DB8 /* auth-missing-account.json */; };
+		9028C70BBF7CF05043AA8AB9 /* QuotaRefreshCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90084EB7E2CD0D3B7661F7B7 /* QuotaRefreshCoordinatorTests.swift */; };
+		9C83EB3F57D0D737A8AD63AD /* CodexAuthStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7009F680ED74217C803E53EF /* CodexAuthStoreTests.swift */; };
+		A7DAC69BDF2FC1A7627EBA01 /* auth-invalid.json in Resources */ = {isa = PBXBuildFile; fileRef = D10393A6EFAA8DE100598F29 /* auth-invalid.json */; };
+		B0E638A31570F122D7B736F2 /* usage-invalid-timestamp.json in Resources */ = {isa = PBXBuildFile; fileRef = 2631E478C240A87E8DF601A1 /* usage-invalid-timestamp.json */; };
+		B9489642CE2C605EED653E1E /* QuotaAppLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007004DA57B8F2DA528A7580 /* QuotaAppLifecycle.swift */; };
+		BA3364C2000B6A9024571722 /* QuotaWidgetTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEC5DBED90D5954F7E2F465 /* QuotaWidgetTimelineProvider.swift */; };
+		BAAD83E0CFC619BED8343563 /* auth-missing-access-token.json in Resources */ = {isa = PBXBuildFile; fileRef = 6AC06037E5840DA20E62228D /* auth-missing-access-token.json */; };
+		CB202ADECE2E43EAD06D9E0E /* QuotaMenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCA99E3D3351566F6A43AFB /* QuotaMenuViewModel.swift */; };
+		CC89A5EE3D2FC6164705FA74 /* QuotaAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE76AF628FA07C1CFCB85BAE /* QuotaAPIClient.swift */; };
+		D37F242B3EC57EE15B3DE935 /* usage-out-of-range.json in Resources */ = {isa = PBXBuildFile; fileRef = 78729117F2646FEB62F19029 /* usage-out-of-range.json */; };
+		D83C986C8E81BEED3E4B3B1C /* CodexQuotaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D53167305FC21E1ADA6A7FA9 /* CodexQuotaApp.swift */; };
+		DA65306C6CBA7FEEBB969483 /* auth-empty-access-token.json in Resources */ = {isa = PBXBuildFile; fileRef = C5BCBC6F196C7C6F9421AFE2 /* auth-empty-access-token.json */; };
+		DECE6B79181C5A82E9BED570 /* QuotaWidgetTimelineProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0722DC8C097BA43306B83293 /* QuotaWidgetTimelineProviderTests.swift */; };
+		F886945E1AF8D12A5C360E09 /* QuotaSnapshotStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C614BD0897AD14B7840886 /* QuotaSnapshotStoreTests.swift */; };
+		FC834275D2BCEA62E341279D /* auth-empty-account.json in Resources */ = {isa = PBXBuildFile; fileRef = CA7A6B047B316D76D9EBBB41 /* auth-empty-account.json */; };
+		FFEFF1989511C575D0DA703A /* RefreshStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9F29C5B3BFBE325E230A30 /* RefreshStatus.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7EA4E003839E4C5084C8F3F9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 19A9E27BF31B7B6EC9D81595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 177ABEDFFB6EF69467081F68;
+			remoteInfo = CodexQuota;
+		};
+		DCD74E4380ABF24E1920E9E2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 19A9E27BF31B7B6EC9D81595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3BF7F1A819FBE00D2127F4A5;
+			remoteInfo = CodexQuotaWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B79CE6CE04CD4179DA65F08E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				41881ED63B526304D1D03F15 /* CodexQuotaWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		007004DA57B8F2DA528A7580 /* QuotaAppLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaAppLifecycle.swift; sourceTree = "<group>"; };
+		0722DC8C097BA43306B83293 /* QuotaWidgetTimelineProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaWidgetTimelineProviderTests.swift; sourceTree = "<group>"; };
+		075AD286840ABC7AC2F9C3A0 /* CodexQuota.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CodexQuota.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		08589206D21AFDB93DD4B08F /* CodexQuotaWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CodexQuotaWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0DEC5DBED90D5954F7E2F465 /* QuotaWidgetTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaWidgetTimelineProvider.swift; sourceTree = "<group>"; };
+		18CB5A1112549B132E98FFA0 /* QuotaAppLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaAppLifecycleTests.swift; sourceTree = "<group>"; };
+		2631E478C240A87E8DF601A1 /* usage-invalid-timestamp.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "usage-invalid-timestamp.json"; sourceTree = "<group>"; };
+		2EF4C574909B7DA20D1548FC /* WidgetTimelineReloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTimelineReloader.swift; sourceTree = "<group>"; };
+		3045DA9F9E80AECE93163013 /* auth-valid.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "auth-valid.json"; sourceTree = "<group>"; };
+		3CC197C0886D30098594732D /* CodexAuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexAuthStore.swift; sourceTree = "<group>"; };
+		3DCA99E3D3351566F6A43AFB /* QuotaMenuViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaMenuViewModel.swift; sourceTree = "<group>"; };
+		448B82139E4A8EC5CDF79AA9 /* QuotaRefreshCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaRefreshCoordinator.swift; sourceTree = "<group>"; };
+		4511DB781926711C7D27D9FB /* QuotaAPIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaAPIClientTests.swift; sourceTree = "<group>"; };
+		4DB90CA80260B984000182CE /* QuotaSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaSnapshotStore.swift; sourceTree = "<group>"; };
+		53A32C0E34DBD58924B07E58 /* QuotaMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaMenuView.swift; sourceTree = "<group>"; };
+		5A63FB6027204E4A3E1E2C12 /* usage-valid.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "usage-valid.json"; sourceTree = "<group>"; };
+		6AC06037E5840DA20E62228D /* auth-missing-access-token.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "auth-missing-access-token.json"; sourceTree = "<group>"; };
+		7009F680ED74217C803E53EF /* CodexAuthStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexAuthStoreTests.swift; sourceTree = "<group>"; };
+		78729117F2646FEB62F19029 /* usage-out-of-range.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "usage-out-of-range.json"; sourceTree = "<group>"; };
+		90084EB7E2CD0D3B7661F7B7 /* QuotaRefreshCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaRefreshCoordinatorTests.swift; sourceTree = "<group>"; };
+		9ACDD4CE6461FB5D5E44CCCB /* CodexQuotaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexQuotaWidget.swift; sourceTree = "<group>"; };
+		AB9F29C5B3BFBE325E230A30 /* RefreshStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshStatus.swift; sourceTree = "<group>"; };
+		AE76AF628FA07C1CFCB85BAE /* QuotaAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaAPIClient.swift; sourceTree = "<group>"; };
+		B6330A15DEC99BA1C2B0ED66 /* usage-missing-window.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "usage-missing-window.json"; sourceTree = "<group>"; };
+		BF21459D5D75ABAB5F3A3DB8 /* auth-missing-account.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "auth-missing-account.json"; sourceTree = "<group>"; };
+		C5BCBC6F196C7C6F9421AFE2 /* auth-empty-access-token.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "auth-empty-access-token.json"; sourceTree = "<group>"; };
+		C8631F177E5152E61ACA4B04 /* CodexQuotaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CodexQuotaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA7A6B047B316D76D9EBBB41 /* auth-empty-account.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "auth-empty-account.json"; sourceTree = "<group>"; };
+		CE756DF8E15C914219E19A03 /* QuotaSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaSnapshot.swift; sourceTree = "<group>"; };
+		D10393A6EFAA8DE100598F29 /* auth-invalid.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "auth-invalid.json"; sourceTree = "<group>"; };
+		D53167305FC21E1ADA6A7FA9 /* CodexQuotaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexQuotaApp.swift; sourceTree = "<group>"; };
+		D697C2D70B91C8D92AC9C0B7 /* QuotaWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaWidgetView.swift; sourceTree = "<group>"; };
+		DFF92763C202A84D88011196 /* usage-invalid-values.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "usage-invalid-values.json"; sourceTree = "<group>"; };
+		F9C614BD0897AD14B7840886 /* QuotaSnapshotStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaSnapshotStoreTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		31235A0F89CD36A8B15A3987 /* CodexQuotaTests */ = {
+			isa = PBXGroup;
+			children = (
+				7009F680ED74217C803E53EF /* CodexAuthStoreTests.swift */,
+				4511DB781926711C7D27D9FB /* QuotaAPIClientTests.swift */,
+				18CB5A1112549B132E98FFA0 /* QuotaAppLifecycleTests.swift */,
+				90084EB7E2CD0D3B7661F7B7 /* QuotaRefreshCoordinatorTests.swift */,
+				F9C614BD0897AD14B7840886 /* QuotaSnapshotStoreTests.swift */,
+				0722DC8C097BA43306B83293 /* QuotaWidgetTimelineProviderTests.swift */,
+				D207B03BCE2E17CF7AB66CC1 /* Fixtures */,
+			);
+			name = CodexQuotaTests;
+			path = Tests/CodexQuotaTests;
+			sourceTree = "<group>";
+		};
+		78F1C60C0B06DB674A316F15 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				075AD286840ABC7AC2F9C3A0 /* CodexQuota.app */,
+				C8631F177E5152E61ACA4B04 /* CodexQuotaTests.xctest */,
+				08589206D21AFDB93DD4B08F /* CodexQuotaWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7B548AAFC14CA9A69FB9F7E9 /* CodexQuotaWidget */ = {
+			isa = PBXGroup;
+			children = (
+				9ACDD4CE6461FB5D5E44CCCB /* CodexQuotaWidget.swift */,
+				D697C2D70B91C8D92AC9C0B7 /* QuotaWidgetView.swift */,
+			);
+			name = CodexQuotaWidget;
+			path = Sources/CodexQuotaWidget;
+			sourceTree = "<group>";
+		};
+		81C75460A29C2DE150B5BDD6 /* QuotaShared */ = {
+			isa = PBXGroup;
+			children = (
+				CE756DF8E15C914219E19A03 /* QuotaSnapshot.swift */,
+				4DB90CA80260B984000182CE /* QuotaSnapshotStore.swift */,
+				0DEC5DBED90D5954F7E2F465 /* QuotaWidgetTimelineProvider.swift */,
+				AB9F29C5B3BFBE325E230A30 /* RefreshStatus.swift */,
+			);
+			name = QuotaShared;
+			path = Sources/QuotaShared;
+			sourceTree = "<group>";
+		};
+		9F080A3D6CD222157A5FA5D6 /* CodexQuota */ = {
+			isa = PBXGroup;
+			children = (
+				3CC197C0886D30098594732D /* CodexAuthStore.swift */,
+				D53167305FC21E1ADA6A7FA9 /* CodexQuotaApp.swift */,
+				AE76AF628FA07C1CFCB85BAE /* QuotaAPIClient.swift */,
+				007004DA57B8F2DA528A7580 /* QuotaAppLifecycle.swift */,
+				53A32C0E34DBD58924B07E58 /* QuotaMenuView.swift */,
+				3DCA99E3D3351566F6A43AFB /* QuotaMenuViewModel.swift */,
+				448B82139E4A8EC5CDF79AA9 /* QuotaRefreshCoordinator.swift */,
+				2EF4C574909B7DA20D1548FC /* WidgetTimelineReloader.swift */,
+			);
+			name = CodexQuota;
+			path = Sources/CodexQuota;
+			sourceTree = "<group>";
+		};
+		D207B03BCE2E17CF7AB66CC1 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				C5BCBC6F196C7C6F9421AFE2 /* auth-empty-access-token.json */,
+				CA7A6B047B316D76D9EBBB41 /* auth-empty-account.json */,
+				D10393A6EFAA8DE100598F29 /* auth-invalid.json */,
+				6AC06037E5840DA20E62228D /* auth-missing-access-token.json */,
+				BF21459D5D75ABAB5F3A3DB8 /* auth-missing-account.json */,
+				3045DA9F9E80AECE93163013 /* auth-valid.json */,
+				2631E478C240A87E8DF601A1 /* usage-invalid-timestamp.json */,
+				DFF92763C202A84D88011196 /* usage-invalid-values.json */,
+				B6330A15DEC99BA1C2B0ED66 /* usage-missing-window.json */,
+				78729117F2646FEB62F19029 /* usage-out-of-range.json */,
+				5A63FB6027204E4A3E1E2C12 /* usage-valid.json */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		E435E8A4C012FDF7DF8C86F0 = {
+			isa = PBXGroup;
+			children = (
+				9F080A3D6CD222157A5FA5D6 /* CodexQuota */,
+				31235A0F89CD36A8B15A3987 /* CodexQuotaTests */,
+				7B548AAFC14CA9A69FB9F7E9 /* CodexQuotaWidget */,
+				81C75460A29C2DE150B5BDD6 /* QuotaShared */,
+				78F1C60C0B06DB674A316F15 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		177ABEDFFB6EF69467081F68 /* CodexQuota */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 80D51B5964C035C9333B28F0 /* Build configuration list for PBXNativeTarget "CodexQuota" */;
+			buildPhases = (
+				734500E949760882DA14786E /* Sources */,
+				B79CE6CE04CD4179DA65F08E /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBF4466E285CC7821AA75005 /* PBXTargetDependency */,
+			);
+			name = CodexQuota;
+			packageProductDependencies = (
+			);
+			productName = CodexQuota;
+			productReference = 075AD286840ABC7AC2F9C3A0 /* CodexQuota.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3BF7F1A819FBE00D2127F4A5 /* CodexQuotaWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D78DC58267184CCF07385BDF /* Build configuration list for PBXNativeTarget "CodexQuotaWidgetExtension" */;
+			buildPhases = (
+				053CF0C0C52941CAF90C9CDB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CodexQuotaWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = CodexQuotaWidgetExtension;
+			productReference = 08589206D21AFDB93DD4B08F /* CodexQuotaWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		76298551BE0DF5E43EE84067 /* CodexQuotaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8D89D51771AC8B932C04306B /* Build configuration list for PBXNativeTarget "CodexQuotaTests" */;
+			buildPhases = (
+				89754D8B5AD9022FF878225C /* Sources */,
+				9228FEE501FD0655E086765C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				170EB2783A3A470B08D025C6 /* PBXTargetDependency */,
+			);
+			name = CodexQuotaTests;
+			packageProductDependencies = (
+			);
+			productName = CodexQuotaTests;
+			productReference = C8631F177E5152E61ACA4B04 /* CodexQuotaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		19A9E27BF31B7B6EC9D81595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					177ABEDFFB6EF69467081F68 = {
+						ProvisioningStyle = Automatic;
+					};
+					3BF7F1A819FBE00D2127F4A5 = {
+						ProvisioningStyle = Automatic;
+					};
+					76298551BE0DF5E43EE84067 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A780DD18A69A0795526DE0E5 /* Build configuration list for PBXProject "CodexQuota" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E435E8A4C012FDF7DF8C86F0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 78F1C60C0B06DB674A316F15 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				177ABEDFFB6EF69467081F68 /* CodexQuota */,
+				76298551BE0DF5E43EE84067 /* CodexQuotaTests */,
+				3BF7F1A819FBE00D2127F4A5 /* CodexQuotaWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9228FEE501FD0655E086765C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA65306C6CBA7FEEBB969483 /* auth-empty-access-token.json in Resources */,
+				FC834275D2BCEA62E341279D /* auth-empty-account.json in Resources */,
+				A7DAC69BDF2FC1A7627EBA01 /* auth-invalid.json in Resources */,
+				BAAD83E0CFC619BED8343563 /* auth-missing-access-token.json in Resources */,
+				8F7E6C3471D9F08FD4B95788 /* auth-missing-account.json in Resources */,
+				83B8809A36FEAFF1F59F3A0E /* auth-valid.json in Resources */,
+				B0E638A31570F122D7B736F2 /* usage-invalid-timestamp.json in Resources */,
+				6C14A1718504760D76C60DCA /* usage-invalid-values.json in Resources */,
+				79CB695D24DFB6F847478326 /* usage-missing-window.json in Resources */,
+				D37F242B3EC57EE15B3DE935 /* usage-out-of-range.json in Resources */,
+				1046A93E5E429BEBCFD89B16 /* usage-valid.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		053CF0C0C52941CAF90C9CDB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8095438A8C5551DF82E0ED92 /* CodexQuotaWidget.swift in Sources */,
+				374854EAAB7B57ABC5CFEC68 /* QuotaSnapshot.swift in Sources */,
+				3EA77762AB4AF3C478AF33AF /* QuotaSnapshotStore.swift in Sources */,
+				BA3364C2000B6A9024571722 /* QuotaWidgetTimelineProvider.swift in Sources */,
+				041AAC7DB4CEF82A2F4304CA /* QuotaWidgetView.swift in Sources */,
+				3B6FCCA57A9F6C146CF5476B /* RefreshStatus.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		734500E949760882DA14786E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23351538C1C1BD32CB1FA165 /* CodexAuthStore.swift in Sources */,
+				D83C986C8E81BEED3E4B3B1C /* CodexQuotaApp.swift in Sources */,
+				CC89A5EE3D2FC6164705FA74 /* QuotaAPIClient.swift in Sources */,
+				B9489642CE2C605EED653E1E /* QuotaAppLifecycle.swift in Sources */,
+				33284034FF1E8F52C25F81A2 /* QuotaMenuView.swift in Sources */,
+				CB202ADECE2E43EAD06D9E0E /* QuotaMenuViewModel.swift in Sources */,
+				0D3271E68CDF293A44A091B2 /* QuotaRefreshCoordinator.swift in Sources */,
+				60FAA96F0AC03229CA203090 /* QuotaSnapshot.swift in Sources */,
+				1B538C5C7886491E9A3A5643 /* QuotaSnapshotStore.swift in Sources */,
+				0BB0E6F76431F723577A19F3 /* QuotaWidgetTimelineProvider.swift in Sources */,
+				FFEFF1989511C575D0DA703A /* RefreshStatus.swift in Sources */,
+				68BE9A20D68F6B14A177CA6F /* WidgetTimelineReloader.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		89754D8B5AD9022FF878225C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C83EB3F57D0D737A8AD63AD /* CodexAuthStoreTests.swift in Sources */,
+				7D052973B40954983100675B /* QuotaAPIClientTests.swift in Sources */,
+				045F5E2A19279B18B7ADD728 /* QuotaAppLifecycleTests.swift in Sources */,
+				9028C70BBF7CF05043AA8AB9 /* QuotaRefreshCoordinatorTests.swift in Sources */,
+				F886945E1AF8D12A5C360E09 /* QuotaSnapshotStoreTests.swift in Sources */,
+				DECE6B79181C5A82E9BED570 /* QuotaWidgetTimelineProviderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		170EB2783A3A470B08D025C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 177ABEDFFB6EF69467081F68 /* CodexQuota */;
+			targetProxy = 7EA4E003839E4C5084C8F3F9 /* PBXContainerItemProxy */;
+		};
+		DBF4466E285CC7821AA75005 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3BF7F1A819FBE00D2127F4A5 /* CodexQuotaWidgetExtension */;
+			targetProxy = DCD74E4380ABF24E1920E9E2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		24B16A4F980E5EA279EAA9E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.CodexQuotaTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CodexQuota.app/Contents/MacOS/CodexQuota";
+			};
+			name = Debug;
+		};
+		54F51B6902565576EF7AEB45 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SupportingFiles/CodexQuota.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "SupportingFiles/CodexQuota-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.CodexQuota;
+				PRODUCT_NAME = CodexQuota;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		7086DA912F668AF2480EAD8C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SupportingFiles/CodexQuotaWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "SupportingFiles/CodexQuotaWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.CodexQuota.Widget;
+				PRODUCT_NAME = CodexQuotaWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		B2E2F3C9A4D8268C9321FA28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		BBC02739C7712B52CAA7B0F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.CodexQuotaTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CodexQuota.app/Contents/MacOS/CodexQuota";
+			};
+			name = Release;
+		};
+		BCE083AE128169F8D9BE2F96 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SupportingFiles/CodexQuota.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "SupportingFiles/CodexQuota-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.CodexQuota;
+				PRODUCT_NAME = CodexQuota;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E9F2C4DED02A9510E8B00587 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		FEC8B4892D2225431F98FE34 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SupportingFiles/CodexQuotaWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "SupportingFiles/CodexQuotaWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.CodexQuota.Widget;
+				PRODUCT_NAME = CodexQuotaWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		80D51B5964C035C9333B28F0 /* Build configuration list for PBXNativeTarget "CodexQuota" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BCE083AE128169F8D9BE2F96 /* Debug */,
+				54F51B6902565576EF7AEB45 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8D89D51771AC8B932C04306B /* Build configuration list for PBXNativeTarget "CodexQuotaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24B16A4F980E5EA279EAA9E5 /* Debug */,
+				BBC02739C7712B52CAA7B0F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A780DD18A69A0795526DE0E5 /* Build configuration list for PBXProject "CodexQuota" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2E2F3C9A4D8268C9321FA28 /* Debug */,
+				E9F2C4DED02A9510E8B00587 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D78DC58267184CCF07385BDF /* Build configuration list for PBXNativeTarget "CodexQuotaWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEC8B4892D2225431F98FE34 /* Debug */,
+				7086DA912F668AF2480EAD8C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 19A9E27BF31B7B6EC9D81595 /* Project object */;
+}
