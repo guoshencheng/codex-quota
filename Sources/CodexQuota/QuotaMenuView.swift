@@ -9,7 +9,6 @@ struct QuotaMenuView: View {
                 .font(.headline)
 
             if let snapshot = viewModel.cachedState?.snapshot {
-                quotaRow(title: "5 hours", window: snapshot.fiveHour)
                 quotaRow(title: "Week", window: snapshot.weekly)
 
                 Text("Last updated \(snapshot.fetchedAt, style: .relative)")

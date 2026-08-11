@@ -15,8 +15,15 @@ struct CodexQuotaApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("Codex Quota", systemImage: "gauge.with.dots.needle.50percent") {
+        MenuBarExtra {
             QuotaMenuView(viewModel: viewModel)
+        } label: {
+            if let weekly = viewModel.cachedState?.snapshot?.weekly {
+                Text("Codex \(weekly.remainingPercent)%")
+                    .monospacedDigit()
+            } else {
+                Label("Codex", systemImage: "gauge.with.dots.needle.50percent")
+            }
         }
         .menuBarExtraStyle(.window)
     }

@@ -24,7 +24,6 @@ struct QuotaWidgetView: View {
         if let snapshot = state.snapshot {
             Text("Codex quota")
                 .font(.headline)
-            quotaRow(title: "5 hours", window: snapshot.fiveHour)
             quotaRow(title: "Week", window: snapshot.weekly)
         } else {
             unavailableContent(.from(state.lastError))
