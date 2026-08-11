@@ -31,22 +31,24 @@ struct QuotaWidgetView: View {
         }
     }
 
-    private func quotaRow(title: String, window: QuotaWindow) -> some View {
+    private func quotaRow(title: String, window: QuotaWindow?) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Text(title)
                     .font(.subheadline.weight(.medium))
                 Spacer(minLength: 4)
-                Text("\(window.remainingPercent)% left")
+                Text(window.map { "\($0.remainingPercent)% left" } ?? "Unavailable")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
-            ProgressView(value: Double(window.usedPercent), total: 100)
-                .progressViewStyle(.linear)
-            Text("Resets \(window.resetAt, style: .relative)")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            if let window {
+                ProgressView(value: Double(window.usedPercent), total: 100)
+                    .progressViewStyle(.linear)
+                Text("Resets \(window.resetAt, style: .relative)")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 

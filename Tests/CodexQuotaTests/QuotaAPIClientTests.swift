@@ -11,17 +11,24 @@ final class QuotaAPIClientTests: XCTestCase {
             fetchedAt: fixedDate
         )
 
-        XCTAssertEqual(snapshot.fiveHour.usedPercent, 72)
-        XCTAssertEqual(snapshot.fiveHour.remainingPercent, 28)
-        XCTAssertEqual(snapshot.fiveHour.resetAt, Date(timeIntervalSince1970: 1_700_000_000))
-        XCTAssertEqual(snapshot.weekly.usedPercent, 38)
-        XCTAssertEqual(snapshot.weekly.remainingPercent, 62)
-        XCTAssertEqual(snapshot.weekly.resetAt, ISO8601DateFormatter().date(from: "2026-08-18T00:00:00Z"))
+        XCTAssertEqual(snapshot.fiveHour?.usedPercent, 72)
+        XCTAssertEqual(snapshot.fiveHour?.remainingPercent, 28)
+        XCTAssertEqual(snapshot.fiveHour?.resetAt, Date(timeIntervalSince1970: 1_700_000_000))
+        XCTAssertEqual(snapshot.weekly?.usedPercent, 38)
+        XCTAssertEqual(snapshot.weekly?.remainingPercent, 62)
+        XCTAssertEqual(snapshot.weekly?.resetAt, ISO8601DateFormatter().date(from: "2026-08-18T00:00:00Z"))
         XCTAssertEqual(snapshot.fetchedAt, fixedDate)
     }
 
-    func testDecodeRejectsMissingSecondaryWindow() {
-        assertResponseFormatChanged(fixture: "usage-missing-window")
+    func testDecodeAcceptsWeeklyOnlyWindow() throws {
+        let snapshot = try QuotaPayloadDecoder().decode(
+            data: fixtureData(named: "usage-weekly-only"),
+            fetchedAt: fixedDate
+        )
+
+        XCTAssertNil(snapshot.fiveHour)
+        XCTAssertEqual(snapshot.weekly?.usedPercent, 28)
+        XCTAssertEqual(snapshot.weekly?.remainingPercent, 72)
     }
 
     func testDecodeRejectsNonWholePercentage() {

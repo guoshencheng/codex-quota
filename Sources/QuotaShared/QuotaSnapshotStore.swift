@@ -19,7 +19,7 @@ protocol QuotaSnapshotLoading {
 
 /// Persists quota display data in the shared App Group. Credentials never enter this type.
 struct QuotaSnapshotStore: QuotaSnapshotLoading {
-    static let appGroupIdentifier = "group.com.local.CodexQuota"
+    static let appGroupIdentifier = "group.com.guoshencheng.codexquota"
     static let cacheKey = "cachedQuotaState"
 
     private let defaults: UserDefaults

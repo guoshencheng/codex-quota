@@ -40,20 +40,22 @@ struct QuotaMenuView: View {
         .frame(width: 300)
     }
 
-    private func quotaRow(title: String, window: QuotaWindow) -> some View {
+    private func quotaRow(title: String, window: QuotaWindow?) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(title)
                     .fontWeight(.medium)
                 Spacer()
-                Text("\(window.remainingPercent)% left")
+                Text(window.map { "\($0.remainingPercent)% left" } ?? "Unavailable")
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
-            ProgressView(value: Double(window.usedPercent), total: 100)
-            Text("Resets \(window.resetAt, style: .relative)")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            if let window {
+                ProgressView(value: Double(window.usedPercent), total: 100)
+                Text("Resets \(window.resetAt, style: .relative)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 

@@ -28,7 +28,7 @@ targets:
       base:
         CODE_SIGN_ENTITLEMENTS: SupportingFiles/CodexQuota.entitlements
         INFOPLIST_FILE: SupportingFiles/CodexQuota-Info.plist
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.CodexQuota
+        PRODUCT_BUNDLE_IDENTIFIER: com.guoshencheng.codexquota
         PRODUCT_NAME: CodexQuota
         GENERATE_INFOPLIST_FILE: NO
     dependencies:
@@ -45,7 +45,7 @@ targets:
       base:
         CODE_SIGN_ENTITLEMENTS: SupportingFiles/CodexQuotaWidget.entitlements
         INFOPLIST_FILE: SupportingFiles/CodexQuotaWidget-Info.plist
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.CodexQuota.Widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.guoshencheng.codexquota.widget
         PRODUCT_NAME: CodexQuotaWidget
         GENERATE_INFOPLIST_FILE: NO
         SKIP_INSTALL: YES

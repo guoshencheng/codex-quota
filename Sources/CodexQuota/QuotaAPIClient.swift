@@ -68,17 +68,17 @@ struct QuotaPayloadDecoder {
             throw QuotaRefreshError.responseFormatChanged
         }
 
-        return QuotaSnapshot(
-            fiveHour: QuotaWindow(
-                usedPercent: payload.rateLimit.primaryWindow.usedPercent.value,
-                resetAt: payload.rateLimit.primaryWindow.resetAt.value
-            ),
-            weekly: QuotaWindow(
-                usedPercent: payload.rateLimit.secondaryWindow.usedPercent.value,
-                resetAt: payload.rateLimit.secondaryWindow.resetAt.value
-            ),
-            fetchedAt: fetchedAt
-        )
+        let windows = [payload.rateLimit.primaryWindow, payload.rateLimit.secondaryWindow]
+            .compactMap { $0 }
+
+        let fiveHour = windows.first(where: { $0.limitWindowSeconds == 18_000 }).map(QuotaWindow.init)
+        let weekly = windows.first(where: { $0.limitWindowSeconds == 604_800 }).map(QuotaWindow.init)
+
+        guard fiveHour != nil || weekly != nil else {
+            throw QuotaRefreshError.responseFormatChanged
+        }
+
+        return QuotaSnapshot(fiveHour: fiveHour, weekly: weekly, fetchedAt: fetchedAt)
     }
 }
 
@@ -90,8 +90,8 @@ private struct UsagePayload: Decodable {
     }
 
     struct RateLimit: Decodable {
-        let primaryWindow: Window
-        let secondaryWindow: Window
+        let primaryWindow: Window?
+        let secondaryWindow: Window?
 
         enum CodingKeys: String, CodingKey {
             case primaryWindow = "primary_window"
@@ -101,12 +101,20 @@ private struct UsagePayload: Decodable {
 
     struct Window: Decodable {
         let usedPercent: Percentage
+        let limitWindowSeconds: Int
         let resetAt: ResetTimestamp
 
         enum CodingKeys: String, CodingKey {
             case usedPercent = "used_percent"
+            case limitWindowSeconds = "limit_window_seconds"
             case resetAt = "reset_at"
         }
+    }
+}
+
+private extension QuotaWindow {
+    init(_ window: UsagePayload.Window) {
+        self.init(usedPercent: window.usedPercent.value, resetAt: window.resetAt.value)
     }
 }
 

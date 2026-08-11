@@ -10,8 +10,8 @@ struct QuotaWindow: Codable, Equatable {
 }
 
 struct QuotaSnapshot: Codable, Equatable {
-    let fiveHour: QuotaWindow
-    let weekly: QuotaWindow
+    let fiveHour: QuotaWindow?
+    let weekly: QuotaWindow?
     let fetchedAt: Date
 }
 
