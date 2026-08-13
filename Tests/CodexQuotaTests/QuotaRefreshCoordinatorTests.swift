@@ -29,6 +29,39 @@ final class QuotaRefreshCoordinatorTests: XCTestCase {
         )
     }
 
+    func testSuccessfulWeeklyRefreshAppendsOneHistoryPoint() async {
+        let history = HistoryRepositorySpy()
+        let snapshot = makeSnapshot(weekly: QuotaWindow(usedPercent: 38, resetAt: fixedDate))
+        let coordinator = makeCoordinator(snapshot: snapshot, history: history)
+
+        _ = await coordinator.refresh()
+
+        XCTAssertEqual(history.samples.map(\.weeklyRemainingPercent), [62])
+        XCTAssertEqual(history.appendCount, 1)
+    }
+
+    func testSuccessfulRefreshWithoutWeeklyWindowDoesNotAppend() async {
+        let history = HistoryRepositorySpy()
+        let snapshot = QuotaSnapshot(fiveHour: nil, weekly: nil, fetchedAt: fixedDate)
+        let coordinator = makeCoordinator(snapshot: snapshot, history: history)
+
+        _ = await coordinator.refresh()
+
+        XCTAssertTrue(history.samples.isEmpty)
+        XCTAssertEqual(history.appendCount, 0)
+    }
+
+    func testHistoryFailureDoesNotTurnQuotaRefreshIntoFailure() async {
+        let history = HistoryRepositorySpy(shouldFail: true)
+        let coordinator = makeCoordinator(snapshot: makeSnapshot(), history: history)
+
+        let status = await coordinator.refresh()
+
+        XCTAssertNotNil(status.cachedState?.snapshot)
+        XCTAssertNil(status.failureReason)
+        XCTAssertEqual(history.appendCount, 1)
+    }
+
     func testUnauthorizedRefreshPreservesCachedSnapshotAndNeverExposesCredentials() async {
         let existingSnapshot = makeSnapshot()
         let existingState = CachedQuotaState(
@@ -83,10 +116,28 @@ final class QuotaRefreshCoordinatorTests: XCTestCase {
     }
 
     private func makeSnapshot() -> QuotaSnapshot {
+        makeSnapshot(weekly: QuotaWindow(usedPercent: 38, resetAt: fixedDate))
+    }
+
+    private func makeSnapshot(weekly: QuotaWindow?) -> QuotaSnapshot {
         QuotaSnapshot(
             fiveHour: QuotaWindow(usedPercent: 72, resetAt: fixedDate),
-            weekly: QuotaWindow(usedPercent: 38, resetAt: fixedDate),
+            weekly: weekly,
             fetchedAt: fixedDate
+        )
+    }
+
+    private func makeCoordinator(
+        snapshot: QuotaSnapshot,
+        history: (any QuotaHistoryRepository)?
+    ) -> QuotaRefreshCoordinator {
+        QuotaRefreshCoordinator(
+            authStore: AuthStoreStub(result: .success(CodexCredentials(accessToken: "very-secret-token", accountID: "acct-test"))),
+            apiClient: QuotaAPIClientStub(result: .success(snapshot)),
+            snapshotStore: QuotaCacheSpy(),
+            widgetReloader: WidgetReloaderSpy(),
+            historyRepository: history,
+            now: { self.fixedDate }
         )
     }
 
@@ -154,6 +205,36 @@ private final class WidgetReloaderSpy: WidgetReloading {
 
     func reloadAllTimelines() {
         reloadCount += 1
+    }
+}
+
+@MainActor
+private final class HistoryRepositorySpy: QuotaHistoryRepository {
+    private(set) var samples: [QuotaHistorySample] = []
+    private(set) var appendCount = 0
+    private let shouldFail: Bool
+
+    init(shouldFail: Bool = false) {
+        self.shouldFail = shouldFail
+    }
+
+    func append(weeklyWindow: QuotaWindow, at timestamp: Date) throws {
+        appendCount += 1
+        if shouldFail {
+            throw QuotaHistoryStoreError.unavailable
+        }
+        samples.append(
+            QuotaHistorySample(
+                timestamp: timestamp,
+                weeklyRemainingPercent: weeklyWindow.remainingPercent,
+                weeklyUsedPercent: weeklyWindow.usedPercent,
+                resetAt: weeklyWindow.resetAt
+            )
+        )
+    }
+
+    func fetch(range: QuotaHistoryRange, now: Date) throws -> [QuotaHistorySample] {
+        samples
     }
 }
 

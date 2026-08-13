@@ -30,6 +30,7 @@ final class QuotaRefreshCoordinator {
     private let authStore: any CodexCredentialsLoading
     private let apiClient: any QuotaFetching
     private let snapshotStore: any QuotaSnapshotCaching
+    private let historyRepository: (any QuotaHistoryRepository)?
     private let widgetReloader: any WidgetReloading
     private let now: () -> Date
 
@@ -38,11 +39,13 @@ final class QuotaRefreshCoordinator {
         apiClient: any QuotaFetching,
         snapshotStore: any QuotaSnapshotCaching,
         widgetReloader: any WidgetReloading,
+        historyRepository: (any QuotaHistoryRepository)? = nil,
         now: @escaping () -> Date = Date.init
     ) {
         self.authStore = authStore
         self.apiClient = apiClient
         self.snapshotStore = snapshotStore
+        self.historyRepository = historyRepository
         self.widgetReloader = widgetReloader
         self.now = now
     }
@@ -68,6 +71,19 @@ final class QuotaRefreshCoordinator {
             let attemptedAt = now()
             do {
                 try snapshotStore.save(snapshot: snapshot, at: attemptedAt)
+
+                // History is an auxiliary best-effort record. A persistence failure
+                // must not turn an otherwise successful quota refresh into an error,
+                // and no point is recorded for snapshots without a weekly window.
+                if let weeklyWindow = snapshot.weekly {
+                    do {
+                        try historyRepository?.append(weeklyWindow: weeklyWindow, at: attemptedAt)
+                    } catch {
+                        // Keep the successful quota result and its safe status. The
+                        // history repository intentionally hides raw persistence errors.
+                    }
+                }
+
                 return .refreshed(
                     CachedQuotaState(snapshot: snapshot, lastError: nil, lastAttemptAt: attemptedAt)
                 )

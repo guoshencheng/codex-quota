@@ -1,6 +1,6 @@
 # Codex Quota
 
-`Codex Quota` is a personal macOS menu-bar app with a desktop WidgetKit widget. It shows only the Codex 5-hour and weekly usage windows, using the Codex login already present on this Mac.
+`Codex Quota` is a personal macOS menu-bar app with a desktop WidgetKit widget. It shows the Codex weekly remaining quota, using the Codex login already present on this Mac.
 
 ## Requirements
 
@@ -26,9 +26,11 @@
 3. Keep the menu-bar app running. It performs the initial refresh and then requests a refresh every five minutes; **the widget never reads credentials or calls the network**. It only displays the latest cache written by the host app.
 4. Add **Codex Quota** from the macOS widget gallery and place it on the desktop. Use **Refresh now** in the menu-bar app to refresh immediately.
 
+The menu-bar popover also records each successful weekly response locally and shows a curve for the selected `24H`, `7D`, `30D`, or `1Y` range. The history database is kept for one year, is pruned automatically, and is stored as `QuotaHistory.sqlite` in the same App Group container used by the widget cache. Changing the range reads local data only; it does not trigger a network request.
+
 ## Data and security
 
-The host app reads `access_token` and `account_id` from `~/.codex/auth.json` only to make the current HTTPS request. Credentials are not written to the App Group cache, logs, or any other local store, and no proxy or third-party service is used. The shared cache contains only quota windows, refresh timestamps, and normalized error states.
+The host app reads `access_token` and `account_id` from `~/.codex/auth.json` only to make the current HTTPS request. Credentials are not written to the App Group cache, logs, or any other local store, and no proxy or third-party service is used. The shared cache contains only quota windows, refresh timestamps, and normalized error states. The history database contains only timestamp, weekly used/remaining percentages, and reset time; it does not contain profile fields, response bodies, email addresses, tokens, or account identifiers.
 
 This is an unsandboxed personal tool because macOS App Sandbox would prevent it from reading the existing Codex credentials file. It is therefore not designed for Mac App Store distribution. Review the source before running it and do not redistribute a build you do not trust.
 

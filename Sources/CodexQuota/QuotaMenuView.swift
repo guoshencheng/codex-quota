@@ -29,6 +29,8 @@ struct QuotaMenuView: View {
                 }
             }
 
+            historyCard
+
             Divider()
 
             Button("Refresh now") {
@@ -37,6 +39,38 @@ struct QuotaMenuView: View {
         }
         .padding()
         .frame(width: 300)
+    }
+
+    private var historyCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("History")
+                    .font(.headline)
+                Spacer()
+                Text("Weekly remaining")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            Picker("History range", selection: Binding(
+                get: { viewModel.historyRange },
+                set: { viewModel.setHistoryRange($0) }
+            )) {
+                ForEach(QuotaHistoryRange.allCases) { range in
+                    Text(range.rawValue).tag(range)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+
+            QuotaHistoryChartView(
+                points: viewModel.historyPoints,
+                range: viewModel.historyRange,
+                unavailable: viewModel.historyUnavailable
+            )
+        }
+        .padding(10)
+        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
     }
 
     private func quotaRow(title: String, window: QuotaWindow?) -> some View {
