@@ -69,13 +69,13 @@ struct QuotaMenuView: View {
                 unavailable: viewModel.historyUnavailable
             )
 
-            if !viewModel.historyUnavailable && viewModel.historyPoints.isEmpty {
+            if !viewModel.historyUnavailable {
                 Button("Generate sample data") {
                     viewModel.generateDemoHistory()
                 }
                 .buttonStyle(.bordered)
                 .frame(maxWidth: .infinity)
-                Text("Adds local preview points so the chart can be checked before the first real refresh.")
+                Text("Adds 24 synthetic points and keeps existing history.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

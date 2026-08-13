@@ -62,6 +62,17 @@ final class QuotaMenuHistoryTests: XCTestCase {
         })
     }
 
+    func testGenerateDemoHistoryKeepsExistingSamples() {
+        let existing = sample(at: fixedDate, remaining: 91)
+        let history = MenuHistoryRepositorySpy(samples: [existing])
+        let viewModel = makeViewModel(history: history)
+
+        viewModel.generateDemoHistory()
+
+        XCTAssertEqual(viewModel.historyPoints.count, 25)
+        XCTAssertEqual(viewModel.historyPoints.first, existing)
+    }
+
     private func makeViewModel(
         history: (any QuotaHistoryRepository)?,
         snapshot: QuotaSnapshot? = nil
