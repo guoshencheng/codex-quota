@@ -56,7 +56,7 @@ struct QuotaMenuView: View {
                 get: { viewModel.historyRange },
                 set: { viewModel.setHistoryRange($0) }
             )) {
-                ForEach(QuotaHistoryRange.allCases) { range in
+                ForEach(QuotaHistoryRange.menuCases) { range in
                     Text(range.rawValue).tag(range)
                 }
             }
@@ -75,7 +75,7 @@ struct QuotaMenuView: View {
                 }
                 .buttonStyle(.bordered)
                 .frame(maxWidth: .infinity)
-                Text("Adds 24 synthetic points and keeps existing history.")
+                Text("Adds 57 synthetic points across 7 days and keeps existing history.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

@@ -52,10 +52,10 @@ final class QuotaMenuHistoryTests: XCTestCase {
 
         viewModel.generateDemoHistory()
 
-        XCTAssertEqual(history.appendedSamples.count, 24)
-        XCTAssertEqual(viewModel.historyPoints.count, 24)
-        XCTAssertEqual(viewModel.historyPoints.first?.weeklyRemainingPercent, 84)
-        XCTAssertEqual(viewModel.historyPoints.last?.weeklyRemainingPercent, 45)
+        XCTAssertEqual(history.appendedSamples.count, 57)
+        XCTAssertEqual(viewModel.historyPoints.count, 57)
+        XCTAssertEqual(viewModel.historyPoints.first?.weeklyRemainingPercent, 86)
+        XCTAssertEqual(viewModel.historyPoints.last?.weeklyRemainingPercent, 60)
         XCTAssertFalse(viewModel.historyUnavailable)
         XCTAssertTrue(history.appendedSamples.allSatisfy { sample in
             sample.weeklyUsedPercent + sample.weeklyRemainingPercent == 100
@@ -69,8 +69,13 @@ final class QuotaMenuHistoryTests: XCTestCase {
 
         viewModel.generateDemoHistory()
 
-        XCTAssertEqual(viewModel.historyPoints.count, 25)
+        XCTAssertEqual(viewModel.historyPoints.count, 58)
         XCTAssertEqual(viewModel.historyPoints.first, existing)
+    }
+
+    func testMenuCasesHideOneYearRangeWithoutRemovingStoreSupport() {
+        XCTAssertEqual(QuotaHistoryRange.menuCases, [.last24Hours, .last7Days, .last30Days])
+        XCTAssertTrue(QuotaHistoryRange.allCases.contains(.lastYear))
     }
 
     private func makeViewModel(

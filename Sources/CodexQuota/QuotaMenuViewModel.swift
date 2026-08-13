@@ -98,8 +98,9 @@ final class QuotaMenuViewModel: ObservableObject, QuotaRefreshStarting {
         }
     }
 
-    /// Adds a small, credential-free data set so the chart can be checked before
-    /// the first real five-minute refresh has produced enough observations.
+    /// Adds a credential-free data set spanning the visible seven-day range so
+    /// the difference between 24H and 7D can be checked before real observations
+    /// have accumulated. This is explicit user action, never automatic fake data.
     /// This is explicit user action rather than automatic fake data generation.
     func generateDemoHistory(at now: Date = .now) {
         guard let historyRepository else {
@@ -108,22 +109,23 @@ final class QuotaMenuViewModel: ObservableObject, QuotaRefreshStarting {
             return
         }
 
-        let remainingValues = [
-            84, 81, 86, 78, 75, 77, 71, 73,
-            67, 64, 69, 61, 65, 58, 62, 55,
-            59, 52, 56, 49, 53, 47, 50, 45
-        ]
+        let sampleCount = 57 // one point every three hours across seven days
         let resetAt = now.addingTimeInterval(5 * 24 * 60 * 60)
-        let start = now.addingTimeInterval(-Double(remainingValues.count - 1) * 60 * 60)
+        let start = now.addingTimeInterval(-7 * 24 * 60 * 60)
 
         do {
-            for (index, remaining) in remainingValues.enumerated() {
+            for index in 0 ..< sampleCount {
+                // A smooth downward trend with small realistic fluctuations.
+                // The clamping keeps every generated value a valid percentage.
+                let trend = 86.0 - Double(index) * 0.55
+                let fluctuation = sin(Double(index) * 0.8) * 7.0
+                let remaining = max(20, min(95, Int((trend + fluctuation).rounded())))
                 try historyRepository.append(
                     weeklyWindow: QuotaWindow(
                         usedPercent: 100 - remaining,
                         resetAt: resetAt
                     ),
-                    at: start.addingTimeInterval(Double(index) * 60 * 60)
+                    at: start.addingTimeInterval(Double(index) * 3 * 60 * 60)
                 )
             }
             reloadHistory()

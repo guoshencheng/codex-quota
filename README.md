@@ -26,9 +26,9 @@
 3. Keep the menu-bar app running. It performs the initial refresh and then requests a refresh every five minutes; **the widget never reads credentials or calls the network**. It only displays the latest cache written by the host app.
 4. Add **Codex Quota** from the macOS widget gallery and place it on the desktop. Use **Refresh now** in the menu-bar app to refresh immediately.
 
-The menu-bar popover also records each successful weekly response locally and shows a curve for the selected `24H`, `7D`, `30D`, or `1Y` range. The history database is kept for one year, is pruned automatically, and is stored as `QuotaHistory.sqlite` in the same App Group container used by the widget cache. Changing the range reads local data only; it does not trigger a network request.
+The menu-bar popover also records each successful weekly response locally and shows a curve for the selected `24H`, `7D`, or `30D` range. The history database is kept for one year and is pruned automatically; the one-year query is retained internally but is not currently exposed in the compact picker. The database is stored as `QuotaHistory.sqlite` in the same App Group container used by the widget cache. Changing the range reads local data only; it does not trigger a network request.
 
-If the chart is empty because the app has not completed a successful refresh yet, click **Generate sample data** in the History card. This writes 24 clearly synthetic, credential-free points to the local history database for visual verification.
+If the chart is empty or only has one point because the app has not accumulated enough successful refreshes yet, click **Generate sample data** in the History card. This writes 57 clearly synthetic, credential-free points across seven days to the local history database, so `24H` and `7D` show different curves for visual verification.
 
 ## Data and security
 

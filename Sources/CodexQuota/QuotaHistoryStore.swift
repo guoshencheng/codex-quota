@@ -8,6 +8,15 @@ enum QuotaHistoryRange: String, CaseIterable, Identifiable {
     case last30Days = "30D"
     case lastYear = "1Y"
 
+    /// Ranges currently exposed in the compact menu-bar panel. The one-year
+    /// retention/query capability remains available to the store, but is hidden
+    /// from the picker until the chart has a more suitable long-range layout.
+    static let menuCases: [QuotaHistoryRange] = [
+        .last24Hours,
+        .last7Days,
+        .last30Days
+    ]
+
     var id: String { rawValue }
 
     var duration: TimeInterval {
