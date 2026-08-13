@@ -46,6 +46,22 @@ final class QuotaMenuHistoryTests: XCTestCase {
         XCTAssertEqual(viewModel.cachedState?.snapshot, snapshot)
     }
 
+    func testGenerateDemoHistoryAddsCredentialFreePointsAndReloadsChartData() {
+        let history = MenuHistoryRepositorySpy(samples: [])
+        let viewModel = makeViewModel(history: history)
+
+        viewModel.generateDemoHistory()
+
+        XCTAssertEqual(history.appendedSamples.count, 24)
+        XCTAssertEqual(viewModel.historyPoints.count, 24)
+        XCTAssertEqual(viewModel.historyPoints.first?.weeklyRemainingPercent, 84)
+        XCTAssertEqual(viewModel.historyPoints.last?.weeklyRemainingPercent, 45)
+        XCTAssertFalse(viewModel.historyUnavailable)
+        XCTAssertTrue(history.appendedSamples.allSatisfy { sample in
+            sample.weeklyUsedPercent + sample.weeklyRemainingPercent == 100
+        })
+    }
+
     private func makeViewModel(
         history: (any QuotaHistoryRepository)?,
         snapshot: QuotaSnapshot? = nil
@@ -97,6 +113,7 @@ final class QuotaMenuHistoryTests: XCTestCase {
 private final class MenuHistoryRepositorySpy: QuotaHistoryRepository {
     private(set) var lastRange: QuotaHistoryRange?
     private(set) var fetchCount = 0
+    private(set) var appendedSamples: [QuotaHistorySample] = []
     private let samples: [QuotaHistorySample]
     private let shouldFail: Bool
 
@@ -105,15 +122,24 @@ private final class MenuHistoryRepositorySpy: QuotaHistoryRepository {
         self.shouldFail = shouldFail
     }
 
-    func append(weeklyWindow: QuotaWindow, at timestamp: Date) throws {}
-
     func fetch(range: QuotaHistoryRange, now: Date) throws -> [QuotaHistorySample] {
         fetchCount += 1
         lastRange = range
         if shouldFail {
             throw QuotaHistoryStoreError.unavailable
         }
-        return samples
+        return samples + appendedSamples
+    }
+
+    func append(weeklyWindow: QuotaWindow, at timestamp: Date) throws {
+        appendedSamples.append(
+            QuotaHistorySample(
+                timestamp: timestamp,
+                weeklyRemainingPercent: weeklyWindow.remainingPercent,
+                weeklyUsedPercent: weeklyWindow.usedPercent,
+                resetAt: weeklyWindow.resetAt
+            )
+        )
     }
 }
 

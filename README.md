@@ -28,6 +28,8 @@
 
 The menu-bar popover also records each successful weekly response locally and shows a curve for the selected `24H`, `7D`, `30D`, or `1Y` range. The history database is kept for one year, is pruned automatically, and is stored as `QuotaHistory.sqlite` in the same App Group container used by the widget cache. Changing the range reads local data only; it does not trigger a network request.
 
+If the chart is empty because the app has not completed a successful refresh yet, click **Generate sample data** in the History card. This writes 24 clearly synthetic, credential-free points to the local history database for visual verification.
+
 ## Data and security
 
 The host app reads `access_token` and `account_id` from `~/.codex/auth.json` only to make the current HTTPS request. Credentials are not written to the App Group cache, logs, or any other local store, and no proxy or third-party service is used. The shared cache contains only quota windows, refresh timestamps, and normalized error states. The history database contains only timestamp, weekly used/remaining percentages, and reset time; it does not contain profile fields, response bodies, email addresses, tokens, or account identifiers.

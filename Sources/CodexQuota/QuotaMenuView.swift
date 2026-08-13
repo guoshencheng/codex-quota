@@ -68,6 +68,18 @@ struct QuotaMenuView: View {
                 range: viewModel.historyRange,
                 unavailable: viewModel.historyUnavailable
             )
+
+            if !viewModel.historyUnavailable && viewModel.historyPoints.isEmpty {
+                Button("Generate sample data") {
+                    viewModel.generateDemoHistory()
+                }
+                .buttonStyle(.bordered)
+                .frame(maxWidth: .infinity)
+                Text("Adds local preview points so the chart can be checked before the first real refresh.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(10)
         .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))

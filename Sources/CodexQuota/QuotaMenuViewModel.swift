@@ -40,10 +40,17 @@ final class QuotaMenuViewModel: ObservableObject, QuotaRefreshStarting {
     func start() {
         guard refreshTimer == nil else { return }
 
-        // Defer the first SQLite read until the app has returned to its run loop.
-        // Opening an App Group store must never block menu-bar/test-host startup.
-        DispatchQueue.main.async { [weak self] in
-            self?.reloadHistory()
+        if historyRepository is LazyQuotaHistoryRepository {
+            // Defer the first production SQLite read until the app has returned
+            // to its run loop. Opening an App Group store must never block
+            // menu-bar/test-host startup.
+            DispatchQueue.main.async { [weak self] in
+                self?.reloadHistory()
+            }
+        } else {
+            // Injected/in-memory repositories are already non-blocking and must
+            // be visible immediately to previews and deterministic tests.
+            reloadHistory()
         }
         refreshNow()
         refreshTimer = TimerSubscription(
@@ -85,6 +92,41 @@ final class QuotaMenuViewModel: ObservableObject, QuotaRefreshStarting {
         do {
             historyPoints = try historyRepository.fetch(range: historyRange, now: Date())
             historyUnavailable = false
+        } catch {
+            historyPoints = []
+            historyUnavailable = true
+        }
+    }
+
+    /// Adds a small, credential-free data set so the chart can be checked before
+    /// the first real five-minute refresh has produced enough observations.
+    /// This is explicit user action rather than automatic fake data generation.
+    func generateDemoHistory(at now: Date = .now) {
+        guard let historyRepository else {
+            historyPoints = []
+            historyUnavailable = true
+            return
+        }
+
+        let remainingValues = [
+            84, 81, 86, 78, 75, 77, 71, 73,
+            67, 64, 69, 61, 65, 58, 62, 55,
+            59, 52, 56, 49, 53, 47, 50, 45
+        ]
+        let resetAt = now.addingTimeInterval(5 * 24 * 60 * 60)
+        let start = now.addingTimeInterval(-Double(remainingValues.count - 1) * 60 * 60)
+
+        do {
+            for (index, remaining) in remainingValues.enumerated() {
+                try historyRepository.append(
+                    weeklyWindow: QuotaWindow(
+                        usedPercent: 100 - remaining,
+                        resetAt: resetAt
+                    ),
+                    at: start.addingTimeInterval(Double(index) * 60 * 60)
+                )
+            }
+            reloadHistory()
         } catch {
             historyPoints = []
             historyUnavailable = true
