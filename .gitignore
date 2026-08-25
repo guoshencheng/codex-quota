@@ -6,3 +6,4 @@ DerivedData/
 *.xcresult
 xcuserdata/
 *.xcuserstate
+dist
