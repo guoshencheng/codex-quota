@@ -9,6 +9,7 @@ settings:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 4Z6G9UA37Y
 schemes:
   CodexQuota:
     build:
